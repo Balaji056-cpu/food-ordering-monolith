@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - Foodie{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Delicious Food Delivered Fresh!</h1>
+        <p>Order your favourite meals from Karunya Campus.</p>
+        <a href="#restaurants" class="btn">Explore Restaurants</a>
+    </div>
+</section>
+
+<section class="container" id="restaurants">
+    <h2 class="section-title">Welcome to Foodie</h2>
+
+    <p class="intro">
+        Enjoy delicious food, easy ordering and convenient delivery.
+        Choose your favourite food and order online.
+    </p>
+
+    <h2 class="section-title">Available Restaurants</h2>
+
+    <div class="food-grid">
+        {% for restaurant in restaurants %}
+        <div class="food-card">
+            <div class="food-icon">🍽️</div>
+
+            <h3>{{ restaurant['name'] }}</h3>
+            <p>{{ restaurant['location'] }}</p>
+
+            <a href="{{ url_for('menu', restaurant_id=restaurant['id']) }}"
+               class="btn">
+                View Menu
+            </a>
+        </div>
+        {% else %}
+        <p>No restaurants available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

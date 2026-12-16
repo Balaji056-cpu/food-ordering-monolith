@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if login_mode %}Login{% else %}Register{% endif %} - Foodie
+{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    {% if login_mode %}
+        <h2>Login to Foodie</h2>
+        <p>Enter your account details.</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="btn full-btn">
+                Login
+            </button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+
+    {% else %}
+        <h2>Create Your Account</h2>
+        <p>Register to start ordering delicious food.</p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Minimum 6 characters" minlength="6" required>
+
+            <button type="submit" class="btn full-btn">
+                Register
+            </button>
+        </form>
+
+        <p>Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+    {% endif %}
+
+</section>
+
+{% endblock %}

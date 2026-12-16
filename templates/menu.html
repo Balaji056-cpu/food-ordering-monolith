@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Food Menu - Foodie{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+    <h2 class="section-title">
+        {{ restaurant['name'] }} - Food Menu
+    </h2>
+
+    <p class="intro">Choose your favourite food and add it to your cart.</p>
+
+    <div class="food-grid">
+
+        {% for item in foods %}
+        <div class="food-card">
+
+            <div class="food-icon">🍛</div>
+
+            <h3>{{ item['name'] }}</h3>
+
+            <h3 class="price">₹{{ item['price'] }}</h3>
+
+            <a href="{{ url_for('add_to_cart', item_id=item['id']) }}"
+               class="btn">
+                Add to Cart
+            </a>
+
+        </div>
+        {% else %}
+        <p>No food items available.</p>
+        {% endfor %}
+
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <a href="{{ url_for('cart') }}" class="btn">View Cart</a>
+    </div>
+
+</section>
+
+{% endblock %}
